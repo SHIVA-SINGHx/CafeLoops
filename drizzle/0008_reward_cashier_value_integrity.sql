@@ -1,0 +1,1 @@
+ALTER TABLE "reward_rules" ADD CONSTRAINT "reward_rules_cashier_value_check" CHECK (("reward_rules"."reward_type" = 'PERCENTAGE' AND "reward_rules"."value" BETWEEN 1 AND 100) OR ("reward_rules"."reward_type" IN ('FIXED','FREE_ITEM','CUSTOM') AND "reward_rules"."value" > 0));

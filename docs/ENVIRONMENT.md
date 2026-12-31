@@ -10,7 +10,7 @@ No values are stored here. Use local ignored environment files and deployment se
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Browser-safe Supabase publishable key | Phase 1 |
 | `SUPABASE_TEST_SECRET_KEY` | Admin key used only by destructive tenant-isolation test fixtures against a disposable Supabase project | Phase 1 test runs only |
 | `CAFELOOPS_ALLOW_DISPOSABLE_DB_TESTS` | Explicit opt-in required before integration tests create/delete test fixtures | Phase 1 test runs only; set `true` only for a disposable project |
-| `SUPABASE_SECRET_KEY` | Server-only Supabase Auth Admin invite call; never used for tenant database CRUD | Phase 1 staff invitations |
+| `SUPABASE_SECRET_KEY` | Server-only Supabase Auth Admin invite and restricted claim RPC; never expose to browser | Phase 1 invites; Phase 2 public claims |
 | `DATABASE_URL` | Server-side PostgreSQL/Drizzle connection | Phase 1 |
 | `ENCRYPTION_KEY` | Server-side envelope encryption for tenant integration tokens | Phase 4; define managed key lifecycle |
 | `INNGEST_EVENT_KEY`, `INNGEST_SIGNING_KEY` | Inngest event delivery and request verification | Phase 4 |

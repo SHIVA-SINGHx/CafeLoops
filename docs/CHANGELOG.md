@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-31 — Phase 2 QR and data foundation
+- Added migration 0003 for restaurant-scoped QR codes, customers, marketing consent events, campaigns, reward rules and coupons, with RLS and composite foreign keys.
+- Added server-generated 192-bit QR slugs, atomic authenticated QR rotation, restricted anonymous QR resolution, downloadable PNG codes, and the public `/scan/[slug]` venue/table page.
+- Added forward-only migration 0004 after review found cashier QR visibility was broader than assigned-branch scope; added the scoped policy and regression assertion.
+- Applied migrations 0003 and 0004 only to local disposable Supabase after checking API/database loopback host and ports.
+- Added QR cross-tenant, cashier branch-scope and public resolver integration coverage. Local suite passed 5 tests; typecheck, lint, build and migration journal check passed.
+- Customer claim, campaign configuration, reward draw, abuse controls and cashier redemption remain pending. No deployment or commit was made.
+
+## 2026-12-31 — Phase 2 campaign and claim service
+- Added migration 0005 for reward-claim records, manager campaign creation, service-only public claim RPC, campaign locking, cryptographic weighted outcomes, idempotent coupon issuance and consent events.
+- Added migration 0006 for persistent request rate limits; added campaign editor and public customer claim/reveal UI.
+- Local disposable migration journal now contains migrations 0000–0006. Seven integration tests passed, including concurrent quota limits, idempotent replay, consent independence, cross-tenant customer privacy and rate caps. Typecheck/lint passed.
+- Production build passed; local `/login` returned 200 and invalid QR claim returned safe 410. Full owner-to-customer browser journey remains pending. No deployment or commit was made.
+
+## 2026-12-31 — Phase 3 cashier and loyalty earning
+- Added migrations 0007–0009 for bills, redemptions, verified visits, loyalty program/account/ledger, reward cashier value integrity, and composite tenant relationships.
+- Added server-quoted cashier discounts and atomic, idempotent redemption that records bill, redemption, visit and loyalty credits together.
+- Added owner/manager loyalty earning configuration and cashier portal. Point redemption/refunds and full browser journey remain pending.
+- Final local verification: tenant integration suite 7/7, typecheck, lint, migration journal check and production build passed. No deploy or commit.
+
 ## 2026-12-31 — Phase 1 local disposable Supabase verification
 - Started local disposable Supabase stack via WSL (`supabase/config.jsonc`, Postgres 17 on `127.0.0.1:54322`, API on `127.0.0.1:54321`).
 - Caught and fixed PostgreSQL error `42830` in unapplied `drizzle/0000_tough_longshot.sql`: moved `CREATE UNIQUE INDEX` statements before composite `FOREIGN KEY` constraints.
