@@ -1,0 +1,17 @@
+import Link from "next/link";
+import { ArrowLeft, MapPin } from "lucide-react";
+import { BranchForm } from "@/components/operation-forms";
+import { BranchStatusButton } from "@/components/status-action";
+import { requireRestaurantMembership } from "@/modules/auth/authorization";
+
+export default async function BranchesPage({ params }: { params: Promise<{ restaurantId: string }> }) {
+  const { restaurantId } = await params;
+  const { supabase, membership } = await requireRestaurantMembership(restaurantId);
+  const [{ data: restaurant }, { data: branches, error }] = await Promise.all([
+    supabase.from("restaurants").select("id, name").eq("id", restaurantId).maybeSingle(),
+    supabase.from("branches").select("id, name, address_line_1, city, state, timezone, active").eq("restaurant_id", restaurantId).order("created_at"),
+  ]);
+  if (!restaurant) return <main className="simple-error">Restaurant workspace not found.</main>;
+  const canManage = membership.role === "OWNER" || membership.role === "MANAGER";
+  return <div className="app-shell"><aside className="sidebar"><Link className="brand sidebar-brand" href={`/dashboard/${restaurantId}`}>cafe<span>loops</span><i>.</i></Link><div className="workspace-switch"><span className="workspace-icon"><MapPin size={18} /></span><span className="workspace-name">{restaurant.name}<small>{membership.role.toLowerCase()}</small></span></div><p className="nav-heading">Workspace</p><nav className="side-nav"><Link className="nav-item" href={`/dashboard/${restaurantId}`}>Overview</Link><Link className="nav-item nav-item-active" href={`/dashboard/${restaurantId}/branches`}>Branches</Link><Link className="nav-item" href={`/dashboard/${restaurantId}/tables`}>Tables</Link><Link className="nav-item" href={`/dashboard/${restaurantId}/team`}>Team</Link></nav></aside><main className="dashboard-main"><header className="topbar"><Link className="back-link" href={`/dashboard/${restaurantId}`}><ArrowLeft size={15} /> Overview</Link><span className="role-pill">{membership.role}</span></header><div className="page-content"><div className="page-title"><p className="eyebrow">Locations</p><h1>Branches</h1><p>Manage the places where your restaurant team serves guests.</p></div>{error && <p role="alert" className="form-error">Branches could not be loaded.</p>}<div className="management-layout"><section className="management-list"><div className="section-heading"><div><h2>Your locations</h2><p>{branches?.length ?? 0} branch{branches?.length === 1 ? "" : "es"}</p></div></div>{branches?.length ? branches.map((branch) => <article className="management-row" key={branch.id}><span className="branch-mark"><MapPin size={17} /></span><div className="management-row-content"><div className="row-title"><b>{branch.name}</b><span className={`status-dot ${branch.active ? "" : "status-off"}`}>{branch.active ? "Active" : "Inactive"}</span></div><p>{branch.address_line_1} · {branch.city}, {branch.state}</p><small>{branch.timezone}</small></div>{canManage && <BranchStatusButton restaurantId={restaurantId} branchId={branch.id} active={branch.active} />}</article>) : <p className="empty-copy">No branches available to your account.</p>}</section>{canManage ? <BranchForm restaurantId={restaurantId} /> : <aside className="info-card"><p className="eyebrow">Access</p><h2>Branch management</h2><p>Owners and managers can add or change branch settings.</p></aside>}</div></div></main></div>;
+}
