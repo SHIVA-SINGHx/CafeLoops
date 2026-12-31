@@ -1,19 +1,17 @@
 # Next steps
 
 ## Finish Phase 1 foundation
-1. Configure `DATABASE_URL` for a disposable Supabase project in ignored local env vars, then run `npm run db:migrate` to apply all three ordered migrations.
-2. Run `npm test` with `SUPABASE_TEST_SECRET_KEY` and `CAFELOOPS_ALLOW_DISPOSABLE_DB_TESTS=true` set only for the disposable project. Validate RLS, onboarding, cashier branch scope, and cross-tenant assignment in PostgreSQL; record real results.
-3. Configure Supabase Auth email delivery, `APP_URL`, and a rotated `SUPABASE_SECRET_KEY` in server-only local/deployment settings; validate invitation callback and role assignment end to end.
-4. Fix migration/runtime findings, then rerun typecheck, lint, build, Drizzle checks, and tenant tests.
-5. Review and stage the new repository files when ready; no commit has been created.
-6. Rotate credentials included in the original brief; use local secret management, never source control.
+1. Configure ignored `.env.local` for local development (`APP_URL=http://localhost:3000`, local Supabase URL/publishable/secret keys) and verify staff invitation email delivery via local Mailpit (`http://127.0.0.1:54324`), invite acceptance, password setup, callback, and role assignment end to end.
+2. Rerun `npm run typecheck`, `npm run lint`, and `npm run build` after any runtime fixes found during end-to-end invite testing.
+3. Review and stage/commit the current Phase 1 changes (including `drizzle/0000_tough_longshot.sql`, `supabase/`, and doc updates) when ready.
+4. Set up a separate staging/production Supabase project later and rotate credentials included in the original brief; use local secret management, never source control.
 
-## Phase 1 acceptance still open
-- Migrations apply on a disposable database.
-- Automated cross-tenant read/write denial tests pass.
-- Staff invitations and branch assignments work with server-side RBAC.
-- Lint, type checks, build, migration checks, and relevant tests pass.
-- Documentation and reviewed Git diff reflect the verified implementation.
+## Phase 1 acceptance status
+- [x] Migrations apply cleanly on a disposable local database (`0000`, `0001`, `0002`).
+- [x] Automated cross-tenant read/write denial tests pass (4/4 in `tests/tenant-isolation.test.ts`).
+- [x] Drizzle migration journal check passes (`npm run db:check`).
+- [ ] Staff invitations and branch assignments verified end to end with email delivery and password setup.
+- [ ] Documentation and reviewed Git diff committed when approved by user.
 
 ## Later phases
 Phase 2 public claims/rewards; Phase 3 cashier/billing/loyalty; Phase 4 WhatsApp/Google; Phase 5 subscriptions/analytics/production readiness. Also resolve retention/deletion policy, phone normalization regions, and plan administration authority before relevant implementation.

@@ -52,11 +52,6 @@ CREATE TABLE "restaurants" (
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
-ALTER TABLE "branches" ADD CONSTRAINT "branches_restaurant_id_restaurants_id_fk" FOREIGN KEY ("restaurant_id") REFERENCES "public"."restaurants"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
-ALTER TABLE "dining_tables" ADD CONSTRAINT "dining_tables_branch_tenant_fk" FOREIGN KEY ("branch_id","restaurant_id") REFERENCES "public"."branches"("id","restaurant_id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
-ALTER TABLE "member_branches" ADD CONSTRAINT "member_branches_member_tenant_fk" FOREIGN KEY ("member_id","restaurant_id") REFERENCES "public"."restaurant_members"("id","restaurant_id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
-ALTER TABLE "member_branches" ADD CONSTRAINT "member_branches_branch_tenant_fk" FOREIGN KEY ("branch_id","restaurant_id") REFERENCES "public"."branches"("id","restaurant_id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
-ALTER TABLE "restaurant_members" ADD CONSTRAINT "restaurant_members_restaurant_id_restaurants_id_fk" FOREIGN KEY ("restaurant_id") REFERENCES "public"."restaurants"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 CREATE UNIQUE INDEX "branches_id_restaurant_uq" ON "branches" USING btree ("id","restaurant_id");--> statement-breakpoint
 CREATE INDEX "branches_restaurant_active_idx" ON "branches" USING btree ("restaurant_id","active");--> statement-breakpoint
 CREATE UNIQUE INDEX "dining_tables_branch_label_uq" ON "dining_tables" USING btree ("branch_id","label");--> statement-breakpoint
@@ -66,4 +61,9 @@ CREATE UNIQUE INDEX "member_branches_member_branch_uq" ON "member_branches" USIN
 CREATE UNIQUE INDEX "restaurant_members_restaurant_user_uq" ON "restaurant_members" USING btree ("restaurant_id","user_id");--> statement-breakpoint
 CREATE UNIQUE INDEX "restaurant_members_id_restaurant_uq" ON "restaurant_members" USING btree ("id","restaurant_id");--> statement-breakpoint
 CREATE INDEX "restaurant_members_user_active_idx" ON "restaurant_members" USING btree ("user_id","active");--> statement-breakpoint
-CREATE UNIQUE INDEX "restaurants_id_creator_uq" ON "restaurants" USING btree ("id","created_by");
+CREATE UNIQUE INDEX "restaurants_id_creator_uq" ON "restaurants" USING btree ("id","created_by");--> statement-breakpoint
+ALTER TABLE "branches" ADD CONSTRAINT "branches_restaurant_id_restaurants_id_fk" FOREIGN KEY ("restaurant_id") REFERENCES "public"."restaurants"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "dining_tables" ADD CONSTRAINT "dining_tables_branch_tenant_fk" FOREIGN KEY ("branch_id","restaurant_id") REFERENCES "public"."branches"("id","restaurant_id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "member_branches" ADD CONSTRAINT "member_branches_member_tenant_fk" FOREIGN KEY ("member_id","restaurant_id") REFERENCES "public"."restaurant_members"("id","restaurant_id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "member_branches" ADD CONSTRAINT "member_branches_branch_tenant_fk" FOREIGN KEY ("branch_id","restaurant_id") REFERENCES "public"."branches"("id","restaurant_id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "restaurant_members" ADD CONSTRAINT "restaurant_members_restaurant_id_restaurants_id_fk" FOREIGN KEY ("restaurant_id") REFERENCES "public"."restaurants"("id") ON DELETE cascade ON UPDATE no action;

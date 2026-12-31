@@ -67,7 +67,7 @@ export async function inviteStaffAction(
   if (!appUrl) return { error: "Team invitations are unavailable until APP_URL is configured." };
 
   const invitation = await admin.auth.admin.inviteUserByEmail(email, {
-    redirectTo: `${appUrl}/auth/callback?next=/dashboard/${restaurantId}/team`,
+    redirectTo: `${appUrl.replace(/\/+$/, "")}/auth/callback?next=/auth/set-password%3Fnext%3D%2Fdashboard%2F${restaurantId}%2Fteam`,
   });
   if (invitation.error || !invitation.data.user) {
     return { error: "The invitation could not be sent. The address may already have a CafeLoops account, or email delivery may need configuration." };

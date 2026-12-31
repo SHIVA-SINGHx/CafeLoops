@@ -64,6 +64,7 @@ OWNER manages restaurant and billing; MANAGER receives configured operational/ad
 ## Data flows and API boundaries
 - Public claim: `GET /scan/[slug]` resolves QR; `POST /api/public/claims` validates customer fields, consent, abuse limits and campaign eligibility, then atomically issues reward/coupon. No public tenant ID is accepted as authority.
 - Cashier: authenticated route validates membership/branch, coupon, campaign, bill amount and idempotency; confirmation executes atomic transaction.
+- Staff invitation: server validates owner/manager membership, uses the server-only Supabase Auth Admin client to send an invite, then calls an authenticated role-checked RPC to create membership and cashier branch assignments atomically. The verified invite callback leads to password setup and same-origin return to the team page.
 - Admin CRUD: authenticated route handlers use shared Zod schemas and derive restaurant scope from membership.
 - Webhooks: raw body signature verification first, then provider event mapping to restaurant-specific connection/subscription; store provider event ID idempotently before enqueueing safe processing.
 - Jobs: payload includes restaurant and resource IDs, but worker reloads and verifies all relationships and active connection before processing.

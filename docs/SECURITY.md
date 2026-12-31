@@ -1,6 +1,6 @@
 # Security model
 
-Status: Phase 1 controls are implemented in code but migrations are not applied and database behavior is not verified. See `IMPLEMENTATION_STATUS.md`.
+Status: Phase 1 migrations and all 4 tenant-isolation tests pass against a local disposable Supabase Postgres 17 stack. Remote/production databases and end-to-end invite email acceptance remain unverified. See `IMPLEMENTATION_STATUS.md`.
 
 ## Tenant isolation
 - All tenant data carries `restaurant_id`, including integrations, jobs, event records and audit trails where applicable.
@@ -11,6 +11,7 @@ Status: Phase 1 controls are implemented in code but migrations are not applied 
 - Every job/webhook reloads and checks resource, restaurant and connection relationships. Never substitute another tenant connection.
 - Required tests: cross-tenant CRUD/export, coupon redemption, loyalty, Google destination, WhatsApp sender, background job, webhook mapping, and concurrent duplicate operations.
 - Current Vitest integration coverage checks cross-tenant restaurant/branch/table reads, branch insert, restaurant update, branch delete, composite table/branch relationships, cashier branch scope, and a cross-tenant cashier assignment attempt. It skips unless a disposable Supabase project, `SUPABASE_TEST_SECRET_KEY`, and explicit `CAFELOOPS_ALLOW_DISPOSABLE_DB_TESTS=true` opt-in are configured.
+- Auth callback and post-invite redirects are constrained to the application origin; invitation links use a server-side verified token and invitees set their own password after acceptance.
 
 ## Auth and business operations
 Supabase Auth is for staff only. Verify membership, role, and branch permission on every server operation. Customer claim endpoints are public and need schema validation, rate limits, anti-abuse controls and generic safe errors. Coupon draw and quota reservation are server-side cryptographic and atomic. Redemption conditionally changes state and records bill/redemption/visit/loyalty in a transaction. Financial amounts are server-calculated from authoritative campaign configuration.

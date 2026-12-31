@@ -19,6 +19,6 @@ No values are stored here. Use local ignored environment files and deployment se
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | CafeLoops subscription checkout and verified webhooks | Phase 5 |
 | `CRON_SECRET` | Authenticate any scheduled endpoint if used | Phase 4/5 |
 
-Local setup: create Supabase project, configure allowed auth/callback URLs, place actual values in ignored `.env.local`, use least privilege, and verify no secret enters client bundles or Git. Set `DATABASE_URL` in the shell used for `npm run db:migrate`; preview and production must use distinct projects/secrets and exact provider callback URLs. Only variables prefixed `NEXT_PUBLIC_` may be exposed to browser code; those values must still be non-secret.
+Local setup: create Supabase project, configure allowed auth/callback URLs (including the invitation callback), configure Auth email delivery/template, place actual values in ignored `.env.local`, use least privilege, and verify no secret enters client bundles or Git. Set `DATABASE_URL` in the shell used for `npm run db:migrate`; preview and production must use distinct projects/secrets and exact provider callback URLs. Only variables prefixed `NEXT_PUBLIC_` may be exposed to browser code; those values must still be non-secret.
 
 The product brief contained values that looked like live credentials. They are intentionally not reproduced. Treat them as exposed and rotate/revoke them. No provider setup or credential is verified.
