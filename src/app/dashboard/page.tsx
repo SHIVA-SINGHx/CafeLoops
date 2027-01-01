@@ -3,6 +3,9 @@ import { requireCurrentRestaurant } from "@/modules/auth/authorization";
 
 export default async function DashboardRedirectPage() {
   const { membership } = await requireCurrentRestaurant();
-  if (membership) redirect(`/dashboard/${membership.restaurant_id}`);
+  if (membership) {
+    if (membership.role === "CASHIER") redirect(`/dashboard/${membership.restaurant_id}/cashier`);
+    redirect(`/dashboard/${membership.restaurant_id}`);
+  }
   redirect("/onboarding");
 }

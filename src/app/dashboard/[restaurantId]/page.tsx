@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ArrowUpRight, Coffee, MapPin, Plus, Store, Users } from "lucide-react";
 import { signOutAction } from "@/modules/auth/actions";
 import { requireRestaurantMembership } from "@/modules/auth/authorization";
@@ -7,6 +7,7 @@ import { requireRestaurantMembership } from "@/modules/auth/authorization";
 export default async function DashboardPage({ params }: { params: Promise<{ restaurantId: string }> }) {
   const { restaurantId } = await params;
   const { supabase, membership } = await requireRestaurantMembership(restaurantId);
+  if (membership.role === "CASHIER") redirect(`/dashboard/${restaurantId}/cashier`);
   const [{ data: restaurant }, { data: branches, error: branchError }, { data: tables, error: tableError }] = await Promise.all([
     supabase.from("restaurants").select("id, name, business_type").eq("id", restaurantId).maybeSingle(),
     supabase.from("branches").select("id, name, city, state, active").eq("restaurant_id", restaurantId).order("created_at"),

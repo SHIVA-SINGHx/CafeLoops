@@ -20,6 +20,12 @@
 - Added owner/manager loyalty earning configuration and cashier portal. Point redemption/refunds and full browser journey remain pending.
 - Final local verification: tenant integration suite 7/7, typecheck, lint, migration journal check and production build passed. No deploy or commit.
 
+## 2027-01-01 — Gmail SMTP invites, password generator, and cashier-only UI
+- Configured `supabase/config.jsonc` with `site_url: "http://localhost:3000"`, `additional_redirect_urls` for `localhost:3000/**` and `127.0.0.1:3000/**`, custom invite email template (`supabase/templates/invite.html`), and Gmail SMTP wired through `env(SMTP_USER)`, `env(SMTP_PASS)`, and `env(SMTP_ADMIN_EMAIL)` (placeholders added to `.env.example`).
+- Fixed `src/app/auth/callback/route.ts` to redirect using `process.env.APP_URL` instead of `request.url` (preventing `0.0.0.0:3000` redirects).
+- Updated `/auth/set-password` to show the invitee's email, assigned role, and restaurant name, and added a CSPRNG password generator with show/hide and copy controls.
+- Updated `/dashboard` and `/dashboard/[restaurantId]` to redirect `CASHIER` users directly to `/dashboard/[restaurantId]/cashier`, and hid owner navigation links from cashiers while adding a sign-out control on the cashier portal.
+
 ## 2026-12-31 — Phase 1 local disposable Supabase verification
 - Started local disposable Supabase stack via WSL (`supabase/config.jsonc`, Postgres 17 on `127.0.0.1:54322`, API on `127.0.0.1:54321`).
 - Caught and fixed PostgreSQL error `42830` in unapplied `drizzle/0000_tough_longshot.sql`: moved `CREATE UNIQUE INDEX` statements before composite `FOREIGN KEY` constraints.
