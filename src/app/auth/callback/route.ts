@@ -14,11 +14,11 @@ export async function GET(request: NextRequest) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) return NextResponse.redirect(new URL(safeNext, baseUrl));
   }
-  if (tokenHash && tokenType === "invite") {
+  if (tokenHash && (tokenType === "invite" || tokenType === "recovery")) {
     const supabase = await createSupabaseServerClient();
-    const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: "invite" });
+    const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: tokenType });
     if (!error) return NextResponse.redirect(new URL(safeNext, baseUrl));
-    console.error("Invite callback verifyOtp failed:", error.message);
+    console.error(`Auth callback verifyOtp (${tokenType}) failed:`, error.message);
   }
   return NextResponse.redirect(new URL("/login?error=auth_callback", baseUrl));
 }

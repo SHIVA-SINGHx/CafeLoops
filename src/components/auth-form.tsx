@@ -13,7 +13,7 @@ export function AuthForm({ mode, action }: Props) {
   return (
     <form action={formAction} className="space-y-5">
       <label className="field-label">Work email<input className="field" name="email" type="email" autoComplete="email" required maxLength={254} /></label>
-      <label className="field-label">Password<input className="field" name="password" type="password" autoComplete={isSignup ? "new-password" : "current-password"} required minLength={10} maxLength={128} /><span className="field-hint">At least 10 characters.</span></label>
+      <label className="field-label">Password<input className="field" name="password" type="password" autoComplete={isSignup ? "new-password" : "current-password"} required minLength={10} maxLength={128} /><span className="field-hint flex items-center justify-between gap-3"><span>At least 10 characters.</span>{!isSignup && <Link className="text-[var(--coffee)] underline underline-offset-4" href="/forgot-password">Forgot password?</Link>}</span></label>
       {state.error && <p role="alert" className="form-error">{state.error}</p>}
       {state.message && <p role="status" className="form-success">{state.message}</p>}
       <button className="button-primary w-full" disabled={pending}>{pending ? "Please wait…" : isSignup ? "Create account" : "Sign in"}</button>

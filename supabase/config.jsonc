@@ -292,6 +292,10 @@
         "invite": {
           "subject": "You have been invited to CafeLoops",
           "content_path": "./supabase/templates/invite.html"
+        },
+        "recovery": {
+          "subject": "Reset your CafeLoops password",
+          "content_path": "./supabase/templates/recovery.html"
         }
       },
 

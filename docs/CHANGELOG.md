@@ -20,6 +20,11 @@
 - Added owner/manager loyalty earning configuration and cashier portal. Point redemption/refunds and full browser journey remain pending.
 - Final local verification: tenant integration suite 7/7, typecheck, lint, migration journal check and production build passed. No deploy or commit.
 
+## 2027-01-02 — Forgot password flow & clearer auth errors
+- Improved `signupAction` in `src/modules/auth/actions.ts` to log Supabase error codes server-side and return safe, actionable messages (rate limit, existing account, weak password, SMTP failure).
+- Added `requestPasswordResetAction`, `/forgot-password` (`src/app/forgot-password/page.tsx`, `src/components/forgot-password-form.tsx`), `"Forgot password?"` link on `/login`, `recovery` token handling in `src/app/auth/callback/route.ts`, and `supabase/templates/recovery.html` (registered in `supabase/config.jsonc`).
+- Verification passed: `npm run typecheck` and `npm run lint`.
+
 ## 2027-01-02 — Phase 3 completion slice (CRM, points redemption, immutable adjustments)
 - Added migration `drizzle/0010_loyalty_redemption_and_adjustments.sql` (applied to cloud Supabase on 2027-01-02 with explicit user approval; `drizzle.__drizzle_migrations` count `11`): adds `reason` and `created_by` audit columns to `loyalty_transactions`, a `BEFORE UPDATE OR DELETE` immutability trigger, atomic `redeem_loyalty_points` RPC (role/branch-checked, idempotent, server-computed discount), and `adjust_loyalty_points` RPC (`OWNER`/`MANAGER`-only, idempotent).
 - Updated `src/db/schema.ts`, `src/types/database.ts`, and `drizzle/meta/_journal.json`.

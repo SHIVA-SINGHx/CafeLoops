@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <body style="font-family: Arial, sans-serif; color: #1f1b18; line-height: 1.5; max-width: 560px; margin: 0 auto; padding: 24px;">
+    <h2 style="margin: 0 0 12px;">Reset your CafeLoops password</h2>
+    <p style="margin: 0 0 16px;">
+      We received a request to reset the password for <strong>{{ .Email }}</strong>.
+    </p>
+    <p style="margin: 0 0 24px;">
+      <a
+        href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&amp;type=recovery&amp;next=/auth/set-password%3Fnext%3D/dashboard"
+        style="display: inline-block; background: #1f1b18; color: #ffffff; text-decoration: none; padding: 12px 20px; border-radius: 8px; font-weight: 600;"
+      >
+        Reset password
+      </a>
+    </p>
+    <p style="font-size: 13px; color: #665e57; margin: 0;">
+      If you didn't request this, you can safely ignore this email. This link expires after one use.<br />
+      <span style="word-break: break-all;">{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&amp;type=recovery&amp;next=/auth/set-password%3Fnext%3D/dashboard</span>
+    </p>
+  </body>
+</html>
