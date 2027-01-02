@@ -20,6 +20,10 @@
 - Added owner/manager loyalty earning configuration and cashier portal. Point redemption/refunds and full browser journey remain pending.
 - Final local verification: tenant integration suite 7/7, typecheck, lint, migration journal check and production build passed. No deploy or commit.
 
+## 2027-01-02 — Cloud Supabase SELECT grants fix (migration 0011)
+- Audited `authenticated` role privileges on Cloud Supabase and found 13 Phase 2/3 tables (`qr_codes`, `campaigns`, `reward_rules`, `customers`, `marketing_consents`, `coupons`, `reward_claims`, `bills`, `redemptions`, `visits`, `loyalty_programs`, `loyalty_accounts`, `loyalty_transactions`) lacked explicit `SELECT` grants (hidden locally by implicit defaults).
+- Added and applied forward-only migration `drizzle/0011_authenticated_select_grants.sql` (`drizzle.__drizzle_migrations` count `12`), granting least-privilege `SELECT` to `authenticated` while keeping `claim_rate_limits` and `claim_request_limits` inaccessible and all writes behind RLS/RPCs.
+
 ## 2027-01-02 — Forgot password flow & clearer auth errors
 - Improved `signupAction` in `src/modules/auth/actions.ts` to log Supabase error codes server-side and return safe, actionable messages (rate limit, existing account, weak password, SMTP failure).
 - Added `requestPasswordResetAction`, `/forgot-password` (`src/app/forgot-password/page.tsx`, `src/components/forgot-password-form.tsx`), `"Forgot password?"` link on `/login`, `recovery` token handling in `src/app/auth/callback/route.ts`, and `supabase/templates/recovery.html` (registered in `supabase/config.jsonc`).
