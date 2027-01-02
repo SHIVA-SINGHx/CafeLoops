@@ -7,3 +7,6 @@ coverage/
 !.env.example
 *.tsbuildinfo
 drizzle/meta/_journal.json.tmp
+/dist/
+.vinext/
+.wrangler/

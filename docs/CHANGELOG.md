@@ -20,6 +20,14 @@
 - Added owner/manager loyalty earning configuration and cashier portal. Point redemption/refunds and full browser journey remain pending.
 - Final local verification: tenant integration suite 7/7, typecheck, lint, migration journal check and production build passed. No deploy or commit.
 
+## 2027-01-02 — Deployed to Cloudflare Workers (vinext)
+- Verified `vinext check` compatibility: 100% compatible (15 supported, 0 partial, 0 issues).
+- Initialized `vinext` + `@cloudflare/vite-plugin` + `wrangler` (`vite.config.ts`, `wrangler.jsonc`, `package.json` scripts `dev:vinext`, `build:vinext`, `start:vinext`, `deploy:vinext`).
+- Enabled `compatibility_flags: ["nodejs_compat"]` and `observability` (logs + traces) in `wrangler.jsonc`.
+- Built (`npm run build:vinext`, 49s) and deployed Worker `cafeloops` to `https://cafeloops.shivakumar110045.workers.dev` (startup time 44ms).
+- Uploaded 5 runtime secrets (`APP_URL`, `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`) via `wrangler secret bulk`.
+- Smoke check passed: `/`, `/login`, `/signup`, `/forgot-password` all returned HTTP `200`.
+
 ## 2027-01-02 — Cloud Supabase SELECT grants fix (migration 0011)
 - Audited `authenticated` role privileges on Cloud Supabase and found 13 Phase 2/3 tables (`qr_codes`, `campaigns`, `reward_rules`, `customers`, `marketing_consents`, `coupons`, `reward_claims`, `bills`, `redemptions`, `visits`, `loyalty_programs`, `loyalty_accounts`, `loyalty_transactions`) lacked explicit `SELECT` grants (hidden locally by implicit defaults).
 - Added and applied forward-only migration `drizzle/0011_authenticated_select_grants.sql` (`drizzle.__drizzle_migrations` count `12`), granting least-privilege `SELECT` to `authenticated` while keeping `claim_rate_limits` and `claim_request_limits` inaccessible and all writes behind RLS/RPCs.
