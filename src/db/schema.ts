@@ -367,6 +367,8 @@ export const loyaltyTransactions = pgTable("loyalty_transactions", {
   points: integer("points").notNull(),
   balanceAfter: integer("balance_after").notNull(),
   idempotencyKey: uuid("idempotency_key").notNull(),
+  reason: text("reason"),
+  createdBy: uuid("created_by"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (table) => [
   uniqueIndex("loyalty_transactions_id_restaurant_uq").on(table.id, table.restaurantId),
@@ -375,5 +377,6 @@ export const loyaltyTransactions = pgTable("loyalty_transactions", {
   foreignKey({ columns: [table.customerId, table.restaurantId], foreignColumns: [customers.id, customers.restaurantId], name: "loyalty_transactions_customer_tenant_fk" }).onDelete("cascade"),
   foreignKey({ columns: [table.billId, table.restaurantId, table.customerId], foreignColumns: [bills.id, bills.restaurantId, bills.customerId], name: "loyalty_transactions_bill_customer_fk" }).onDelete("restrict"),
   check("loyalty_transactions_points_check", sql`${table.points} > 0 AND ${table.balanceAfter} >= 0`),
+  check("loyalty_transactions_reason_length_check", sql`${table.reason} IS NULL OR length(trim(${table.reason})) <= 280`),
   index("loyalty_transactions_account_time_idx").on(table.restaurantId, table.accountId, table.createdAt),
 ]);

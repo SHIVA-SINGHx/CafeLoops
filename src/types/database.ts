@@ -29,7 +29,7 @@ export type Database = {
       visits: DbTable<{ id: string; restaurant_id: string; branch_id: string; customer_id: string; bill_id: string; verified_at: string }>;
       loyalty_programs: DbTable<{ id: string; restaurant_id: string; active: boolean; earn_spend_paise: number; earn_points: number; welcome_points: number; redemption_threshold: number; paise_per_point: number; created_at: string }>;
       loyalty_accounts: DbTable<{ id: string; restaurant_id: string; customer_id: string; balance: number; updated_at: string }>;
-      loyalty_transactions: DbTable<{ id: string; restaurant_id: string; account_id: string; customer_id: string; bill_id: string | null; type: "EARN" | "REDEEM" | "BONUS" | "REFUND" | "ADJUSTMENT" | "EXPIRY"; points: number; balance_after: number; idempotency_key: string; created_at: string }>;
+      loyalty_transactions: DbTable<{ id: string; restaurant_id: string; account_id: string; customer_id: string; bill_id: string | null; type: "EARN" | "REDEEM" | "BONUS" | "REFUND" | "ADJUSTMENT" | "EXPIRY"; points: number; balance_after: number; idempotency_key: string; reason: string | null; created_by: string | null; created_at: string }>;
     };
     Views: Record<string, never>;
     Functions: {
@@ -48,6 +48,8 @@ export type Database = {
       configure_loyalty_program: { Args: { p_restaurant_id: string; p_earn_spend_paise: number; p_earn_points: number; p_welcome_points: number; p_redemption_threshold: number; p_paise_per_point: number }; Returns: string };
       quote_coupon: { Args: { p_code: string; p_branch_id: string; p_bill_total_paise: number }; Returns: { restaurant_id: string; branch_id: string; coupon_id: string; customer_id: string; customer_name: string; reward_label: string; bill_total_paise: number; discount_paise: number; net_paise: number; minimum_bill_paise: number | null; expires_at: string | null }[] };
       redeem_coupon: { Args: { p_code: string; p_branch_id: string; p_bill_total_paise: number; p_idempotency_key: string }; Returns: { bill_id: string; bill_total_paise: number; discount_paise: number; net_paise: number; reward_label: string; loyalty_earned: number; loyalty_balance: number }[] };
+      redeem_loyalty_points: { Args: { p_restaurant_id: string; p_branch_id: string; p_customer_phone: string; p_points: number; p_idempotency_key: string; p_reason?: string | null }; Returns: { transaction_id: string; customer_id: string; customer_name: string; points_redeemed: number; discount_paise: number; balance_after: number }[] };
+      adjust_loyalty_points: { Args: { p_restaurant_id: string; p_customer_id: string; p_type: Database["public"]["Enums"]["loyalty_transaction_type"]; p_points: number; p_direction: string; p_reason: string; p_idempotency_key: string }; Returns: { transaction_id: string; balance_after: number }[] };
     };
     Enums: { member_role: "OWNER" | "MANAGER" | "CASHIER"; campaign_status: "DRAFT" | "SCHEDULED" | "ACTIVE" | "PAUSED" | "ENDED"; reward_type: "PERCENTAGE" | "FIXED" | "FREE_ITEM" | "CUSTOM"; coupon_status: "GENERATED" | "ACTIVE" | "REDEEMED" | "EXPIRED" | "CANCELLED" | "REVOKED"; loyalty_transaction_type: "EARN" | "REDEEM" | "BONUS" | "REFUND" | "ADJUSTMENT" | "EXPIRY" };
     CompositeTypes: Record<string, never>;

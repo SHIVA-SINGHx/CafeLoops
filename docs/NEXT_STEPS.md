@@ -1,10 +1,10 @@
 # Next steps
 
-## Continue Phase 3 — browser verification and remaining business flows
-1. Manually exercise local owner campaign → QR claim → cashier preview → confirmed bill → loyalty ledger in browser. Current tests cover database functions but no full browser journey.
-2. Add customer point redemption only with an appropriate verification step, and implement refund/adjustment flows with immutable ledger entries.
-3. Add CRM customer history and define branch campaign restrictions plus customer correction/deletion workflows.
-4. Continue Phase 4 integrations and Phase 5 subscriptions/production readiness. Production still needs separate rotated credentials, provider configuration and deployment approval.
+## Finish Phase 3 rollout & move to Phase 4
+1. Explicitly approve applying `drizzle/0010_loyalty_redemption_and_adjustments.sql` to the cloud Supabase database so points redemption and immutable adjustments go live.
+2. Manually test the end-to-end browser journey (campaign → QR claim → cashier coupon redemption → Customers CRM → points redemption → refund/adjustment ledger entry).
+3. Move to **Phase 4** (WhatsApp Cloud API & Google Sheets integrations with encrypted tenant credentials and background jobs) when ready.
+4. Move to **Phase 5** (Razorpay SaaS subscriptions, analytics, security hardening & production deployment).
 
 ## Phase 1 follow-up (non-blocking for local Phase 2 work)
 1. Configure ignored `.env.local` for local development (`APP_URL=http://localhost:3000`, local Supabase URL/publishable/secret keys) and verify staff invitation email delivery via local Mailpit (`http://127.0.0.1:54324`), invite acceptance, password setup, callback, and role assignment end to end.

@@ -71,6 +71,13 @@
       "when": 1798738339679,
       "tag": "0009_cashier_composite_relationships",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798874900000,
+      "tag": "0010_loyalty_redemption_and_adjustments",
+      "breakpoints": true
     }
   ]
 }

@@ -20,6 +20,18 @@
 - Added owner/manager loyalty earning configuration and cashier portal. Point redemption/refunds and full browser journey remain pending.
 - Final local verification: tenant integration suite 7/7, typecheck, lint, migration journal check and production build passed. No deploy or commit.
 
+## 2027-01-02 — Phase 3 completion slice (CRM, points redemption, immutable adjustments)
+- Added migration `drizzle/0010_loyalty_redemption_and_adjustments.sql` (applied to cloud Supabase on 2027-01-02 with explicit user approval; `drizzle.__drizzle_migrations` count `11`): adds `reason` and `created_by` audit columns to `loyalty_transactions`, a `BEFORE UPDATE OR DELETE` immutability trigger, atomic `redeem_loyalty_points` RPC (role/branch-checked, idempotent, server-computed discount), and `adjust_loyalty_points` RPC (`OWNER`/`MANAGER`-only, idempotent).
+- Updated `src/db/schema.ts`, `src/types/database.ts`, and `drizzle/meta/_journal.json`.
+- Added `redeemLoyaltyPointsAction` and `adjustLoyaltyPointsAction` to `src/modules/restaurants/loyalty-actions.ts`.
+- Added `PointsRedemptionPanel` inside `/dashboard/[restaurantId]/cashier` and `LoyaltyAdjustmentForm` on customer detail.
+- Added `/dashboard/[restaurantId]/customers` (CRM list with search, consent badge, visits, spend, balance) and `/dashboard/[restaurantId]/customers/[customerId]` (consent, bills, coupons, immutable loyalty ledger, and adjustment/refund form). Added Customers nav link for owners/managers.
+- Verification passed: `npm run db:check`, `npm run typecheck`, `npm run lint`, and `npm run build` (18 routes).
+
+## 2027-01-02 — Cloud Supabase migrations applied
+- With explicit user approval, applied all 10 reviewed Drizzle migrations (`0000`–`0009`) to the configured fresh cloud Supabase PostgreSQL database (`20` tables created in `public`, `drizzle.__drizzle_migrations` count `10`).
+- Did not run `tests/tenant-isolation.test.ts` against the cloud database.
+
 ## 2027-01-01 — Gmail SMTP invites, password generator, and cashier-only UI
 - Configured `supabase/config.jsonc` with `site_url: "http://localhost:3000"`, `additional_redirect_urls` for `localhost:3000/**` and `127.0.0.1:3000/**`, custom invite email template (`supabase/templates/invite.html`), and Gmail SMTP wired through `env(SMTP_USER)`, `env(SMTP_PASS)`, and `env(SMTP_ADMIN_EMAIL)` (placeholders added to `.env.example`).
 - Fixed `src/app/auth/callback/route.ts` to redirect using `process.env.APP_URL` instead of `request.url` (preventing `0.0.0.0:3000` redirects).

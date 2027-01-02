@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, Coffee, CreditCard } from "lucide-react";
 import { CashierPortal } from "@/components/cashier-portal";
+import { PointsRedemptionPanel } from "@/components/points-redemption-panel";
 import { signOutAction } from "@/modules/auth/actions";
 import { requireRestaurantMembership } from "@/modules/auth/authorization";
 
@@ -36,6 +37,7 @@ export default async function CashierPage({ params }: { params: Promise<{ restau
               <Link className="nav-item" href={`/dashboard/${restaurantId}/branches`}>Branches</Link>
               <Link className="nav-item" href={`/dashboard/${restaurantId}/tables`}>Tables &amp; QR</Link>
               <Link className="nav-item" href={`/dashboard/${restaurantId}/campaigns`}>Rewards</Link>
+              <Link className="nav-item" href={`/dashboard/${restaurantId}/customers`}>Customers</Link>
             </>
           )}
           <Link className="nav-item nav-item-active" href={`/dashboard/${restaurantId}/cashier`}>
@@ -69,21 +71,33 @@ export default async function CashierPage({ params }: { params: Promise<{ restau
           )}
           <span className="role-pill">{membership.role}</span>
         </header>
-        <div className="page-content cashier-page-content">
-          <div className="page-title">
-            <p className="eyebrow">At the counter</p>
-            <h1>Coupon redemption</h1>
-            <p>Validate the guest’s coupon, review the server-calculated discount, and confirm once.</p>
-          </div>
-          {error && <p className="form-error" role="alert">Branch access could not be loaded.</p>}
-          {branches?.length ? (
-            <CashierPortal restaurantId={restaurantId} branches={branches} />
-          ) : (
-            <div className="info-card">
-              <h2>No branch available</h2>
-              <p>Set up an active branch or ask an owner to assign your cashier access.</p>
+        <div className="page-content cashier-page-content space-y-10">
+          <div>
+            <div className="page-title">
+              <p className="eyebrow">At the counter</p>
+              <h1>Coupon redemption</h1>
+              <p>Validate the guest’s coupon, review the server-calculated discount, and confirm once.</p>
             </div>
-          )}
+            {error && <p className="form-error" role="alert">Branch access could not be loaded.</p>}
+            {branches?.length ? (
+              <CashierPortal restaurantId={restaurantId} branches={branches} />
+            ) : (
+              <div className="info-card">
+                <h2>No branch available</h2>
+                <p>Set up an active branch or ask an owner to assign your cashier access.</p>
+              </div>
+            )}
+          </div>
+          {branches?.length ? (
+            <section className="space-y-4">
+              <div className="page-title">
+                <p className="eyebrow">Loyalty</p>
+                <h2>Redeem loyalty points</h2>
+                <p>Look up a guest by mobile number and redeem eligible points using your restaurant’s active conversion rate.</p>
+              </div>
+              <PointsRedemptionPanel restaurantId={restaurantId} branches={branches} />
+            </section>
+          ) : null}
         </div>
       </main>
     </div>

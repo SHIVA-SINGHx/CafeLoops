@@ -7,7 +7,7 @@ Updated: 2026-12-31
 - Phase 0 documentation is complete.
 - Phase 1 local foundation is implemented and verified against disposable Supabase.
 - Phase 2 QR management, campaign setup, public customer claims, secure reward draw, consent recording and coupon issuance are implemented and locally verified.
-- Phase 3 cashier preview/redemption, verified bills/visits and loyalty earning ledger are implemented and locally verified; points redemption/refunds remain pending.
+- Phase 3 cashier preview/redemption, verified bills/visits, loyalty earning ledger, CRM customers list/detail, counter points redemption, and owner/manager immutable adjustments/refunds are implemented. All 11 migrations (`0000`–`0010`) are applied to the cloud Supabase database.
 - Phases 4–5 are pending.
 - Current Git branch is `main`, HEAD `a036df0`; Phase 2/3 changes in this working tree are uncommitted. No commit or deployment was made in this task.
 
@@ -50,7 +50,7 @@ Updated: 2026-12-31
 - Final verification after Phase 3: the guarded local integration suite passed (7/7), `npm run db:check`, typecheck, lint and production build passed, and `npm audit --omit=dev --audit-level=moderate` reported 0 vulnerabilities. Loopback HTTP smoke checks returned 200 for `/`, `/login` and `/signup`.
 
 ## Security and configuration blockers
-- Local disposable Supabase verification is done for migrations and current tenant-isolation/claim/redemption tests. Remote/staging/production projects are not configured.
+- Local disposable Supabase verification is done for migrations and current tenant-isolation/claim/redemption tests. All 10 migrations (`0000`–`0009`, 20 tables in `public`) were applied to the user's fresh cloud Supabase project on 2027-01-02 with explicit approval. Never run `npm test` against this cloud project.
 - `CAFELOOPS_ALLOW_DISPOSABLE_DB_TESTS=true` is a manual opt-in flag; `tests/tenant-isolation.test.ts` does not automatically detect whether a URL is production. Never run it against a production project.
 - `node_modules` currently contains Linux binaries installed via WSL (`@supabase/cli-linux-x64`, `@esbuild/linux-x64`); run `npm`/CLI scripts inside WSL Ubuntu unless reinstalling Windows binaries.
 - Staff invites require Supabase Auth email provider configuration (or local Mailpit on `http://127.0.0.1:54324`), `APP_URL`, and a server-side `SUPABASE_SECRET_KEY`. Invitation plus membership spans an external email operation and a database RPC; if the RPC fails after email submission, the user is told access assignment failed and an owner must reconcile it.
